@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import blogRoutes from "./routes/blogRoutes.js";
+import { PORT, NODE_ENV } from "./config/env.js";
 
 const app = express();
 
@@ -13,6 +14,6 @@ app.use(cors(corsOptions));
 app.use("/", blogRoutes);
 
 
-app.listen(8080,() =>{
-console.log("Server running on port 8080");
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT} (${NODE_ENV})`);
 });
