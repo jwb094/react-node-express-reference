@@ -1,0 +1,22 @@
+
+// ==========================================================
+// USER CONTROLLER
+// ==========================================================
+//
+// Responsibility:
+// Handle incoming HTTP requests and outgoing responses.
+//
+// Workflow:
+// Route -> Controller -> Service -> Data
+//
+// The controller receives the request, calls the service,
+// and sends the resulting data back as JSON.
+//
+// ==========================================================
+
+import { fetchBlogPosts } from "../service/blogService.js";
+
+export function getBlogPosts(req, res) {
+  const blogPosts = fetchBlogPosts();
+  res.json({ blogPosts });
+}
