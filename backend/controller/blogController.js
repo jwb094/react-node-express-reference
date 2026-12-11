@@ -18,5 +18,5 @@ import { fetchBlogPosts } from "../service/blogService.js";
 
 export function getBlogPosts(req, res) {
   const blogPosts = fetchBlogPosts();
-  res.json({ blogPosts });
+  res.status(200).json({ blogPosts });
 }
