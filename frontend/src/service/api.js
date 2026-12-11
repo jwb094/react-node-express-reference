@@ -1,0 +1,26 @@
+const API_BASE_URL = "http://localhost:8080/";
+
+class Api {
+  async fetchData({ signal } = {}) {
+    // Pass the AbortController signal so callers can cancel this request.
+    const response = await fetch(API_BASE_URL, { signal });
+
+    // Check the HTTP response before reading its body.
+    if (!response.ok) {
+      throw new Error(`Failed to load blog posts (${response.status}).`);
+    }
+
+    // Parse the response body as JSON.
+    const data = await response.json();
+
+    // Confirm the payload includes a blogPosts array.
+    if (!Array.isArray(data.blogPosts)) {
+      throw new Error(`Invalid Data Type`);
+    }
+
+     return data.blogPosts;
+     
+  }
+}
+
+export default new Api();
