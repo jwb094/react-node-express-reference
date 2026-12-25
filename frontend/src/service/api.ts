@@ -1,6 +1,11 @@
 import type { BlogPost } from "../types/BlogPost";
 const API_BASE_URL = "http://localhost:8080/";
 
+/**
+ * A TypeScript class declaration creates both a runtime constructor and an
+ * instance type. Its methods are available on `Api` instances; the default
+ * export below creates and shares one instance with the frontend.
+ */
 class Api {
   async fetchData(
     { signal }:{signal?:AbortSignal} = {}

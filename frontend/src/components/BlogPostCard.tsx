@@ -1,5 +1,6 @@
 import type { BlogPost } from "../types/BlogPost";
 
+// Formats ISO dates as DD-Mth-YY without local timezone shifts.
 const createdDateFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
@@ -7,11 +8,14 @@ const createdDateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-interface BlogPostCardProps {
+// Defines the blog data required to render a card.
+type BlogPostCardProps = {
   blog: BlogPost;
 }
 
+// Renders a single blog post with its content and metadata.
 function BlogPostCard({ blog }: BlogPostCardProps) {
+  // Convert the post's ISO date to the card's display format.
   const formattedDate = createdDateFormatter
     .format(new Date(`${blog.createdDate}T00:00:00Z`))
     .replaceAll(" ", "-");
