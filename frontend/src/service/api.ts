@@ -1,7 +1,10 @@
+import type { BlogPost } from "../types/BlogPost";
 const API_BASE_URL = "http://localhost:8080/";
 
 class Api {
-  async fetchData({ signal } = {}) {
+  async fetchData(
+    { signal }:{signal?:AbortSignal} = {}
+  ): Promise<BlogPost[]> {
     // Pass the AbortController signal so callers can cancel this request.
     const response = await fetch(API_BASE_URL, { signal });
 
@@ -11,7 +14,7 @@ class Api {
     }
 
     // Parse the response body as JSON.
-    const data = await response.json();
+    const data:{blogPosts: BlogPost[]} = await response.json();
 
     // Confirm the payload includes a blogPosts array.
     if (!Array.isArray(data.blogPosts)) {
