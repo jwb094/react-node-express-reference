@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import api from "./service/api";
 import type { BlogPost } from "./types/BlogPost";
+import BlogPostCard from "./components/BlogPostCard";
+
 function App() {
   const [blogPost, setBlogPost] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -54,14 +56,7 @@ function App() {
         ) : (
           <ul className="rounded-2xl shadow-lg p-5 bg-white space-y-4">
             {blogPost.map((blog) => (
-              <li
-                key={blog.id}
-                className="rounded-2xl bg-sky-200 p-4 transition-transform hover:scale-105"
-              >
-                <h2 className="text-xl font-semibold">{blog.title}</h2>
-                <p className="mt-2">{blog.content}</p>
-                <p className="mt-3 text-sm">By {blog.author}</p>
-              </li>
+              <BlogPostCard key={blog.id} blog={blog} />
             ))}
           </ul>
         )}
