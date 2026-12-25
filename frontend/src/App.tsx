@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import api from "./service/api";
-
+import type { BlogPost } from "./types/BlogPost";
 function App() {
-  const [blogPost, setBlogPost] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [blogPost, setBlogPost] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string>("");
 
   useEffect(() => {
     const controller = new AbortController(); // Create an AbortController to allow cancellation of the fetch request.
@@ -19,9 +19,11 @@ function App() {
         setBlogPost(data);
       } catch (error) {
         // Ignore cancellation errors and report other failures.
-        if (error.name !== "AbortError") {
+        if (error instanceof Error && error.name !== "AbortError") {
           setError(
-            error instanceof Error ? error.message : "Failed to load blog posts.",
+            error instanceof Error
+              ? error.message
+              : "Failed to load blog posts.",
           );
         }
       } finally {
